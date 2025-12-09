@@ -1,0 +1,23 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+model Todo {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  body      String?
+  completed Boolean  @default(false)
+  user_Id   String
+  createAt  DateTime @default(now())
+}
+
+// npx prisma db push ==> PUSH NEW UPDATE
+// npx prisma db seed -- --environment development ==> SEEDING
+// npx prisma generate ==> GENERATE PRISMA CLIENT
+// npx prisma studio ==> PRISMA STUDIO
